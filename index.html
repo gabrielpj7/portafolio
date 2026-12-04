@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriel Arce · Periodista de innovación, tecnología y ciencia</title>
+<meta name="description" content="Portafolio de Gabriel Arce, periodista con interés en innovación, tecnología y divulgación científica. Notas en Publimetro y Entreprenerd.">
+<meta property="og:title" content="Gabriel Arce · Periodista">
+<meta property="og:description" content="Innovación, tecnología y divulgación científica. Portafolio de notas y trabajo en comunicaciones.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#090d1a; --bg2:#0e1426; --card:#111830; --line:#222b47;
+  --ink:#eaeef7; --mute:#9aa4bd; --amber:#ffb454; --cyan:#74e3f5;
+  --serif:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.6; -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #ffffff55 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 8%, #ffffff44 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 40% 36%, #74e3f566 50%, transparent 51%),
+    radial-gradient(1px 1px at 90% 44%, #ffffff33 50%, transparent 51%),
+    radial-gradient(1px 1px at 22% 70%, #ffffff44 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 66% 82%, #ffb45455 50%, transparent 51%);
+  background-size:620px 620px; }
+a { color:inherit; text-decoration:none; }
+.wrap { width:min(1120px, 92vw); margin-inline:auto; }
+.skip { position:absolute; left:-999px; } .skip:focus { left:12px; top:12px; background:var(--amber); color:#000; padding:8px 12px; z-index:10; }
+
+header.top { position:sticky; top:0; z-index:5; backdrop-filter:blur(10px); background:#090d1acc; border-bottom:1px solid var(--line); }
+header.top .wrap { display:flex; align-items:center; justify-content:space-between; height:60px; }
+.brand { font-family:var(--serif); font-size:1.05rem; }
+nav { display:flex; gap:22px; font-family:var(--mono); font-size:.78rem; letter-spacing:.04em; text-transform:uppercase; color:var(--mute); }
+nav a:hover, nav a:focus-visible { color:var(--amber); }
+@media (max-width:640px) { nav a:nth-child(n+3) { display:none; } }
+
+.hero { padding:84px 0 56px; position:relative; }
+.hero .grid { display:grid; grid-template-columns:1.25fr .9fr; gap:48px; align-items:center; }
+@media (max-width:860px) { .hero .grid { grid-template-columns:1fr; } }
+.shots { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; margin:28px 0; }
+@media (max-width:760px) { .shots { grid-template-columns:1fr; } }
+.shot { margin:0; }
+.shot .frame { position:relative; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:#0d1326; aspect-ratio:1900/910; box-shadow:0 20px 50px rgba(0,0,0,.35); }
+.shot .frame img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
+.shot .ph { display:none; position:absolute; inset:0; align-items:center; justify-content:center; font-family:var(--mono); color:var(--mute); }
+.shot .frame.miss img { display:none; }
+.shot .frame.miss .ph { display:flex; }
+.shot figcaption { font-family:var(--mono); font-size:.76rem; color:var(--mute); margin-top:10px; letter-spacing:.04em; }
+.eyebrow { font-family:var(--mono); font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color:var(--cyan); margin-bottom:18px; }
+h1 { font-family:var(--serif); font-weight:400; font-size:clamp(2.3rem, 5.4vw, 4.1rem); line-height:1.05; letter-spacing:-.01em; }
+h1 em { font-style:italic; color:var(--amber); }
+.lead { margin-top:22px; color:var(--mute); font-size:1.08rem; max-width:56ch; }
+.cta { margin-top:30px; display:flex; gap:14px; flex-wrap:wrap; }
+.btn { font-family:var(--mono); font-size:.8rem; letter-spacing:.05em; text-transform:uppercase; padding:12px 18px; border:1px solid var(--amber); color:var(--amber); border-radius:2px; transition:.2s; }
+.btn:hover, .btn:focus-visible { background:var(--amber); color:#101010; }
+.btn.ghost { border-color:var(--line); color:var(--ink); }
+.btn.ghost:hover { border-color:var(--cyan); background:transparent; color:var(--cyan); }
+
+.sky { position:relative; aspect-ratio:1/1; max-width:440px; margin-inline:auto; width:100%; }
+.sky svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.sky .photo { position:absolute; left:50%; top:50%; width:46%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; overflow:hidden; border:1px solid var(--amber); box-shadow:0 0 0 8px #ffb4541a, 0 0 60px #ffb45422; }
+.sky .photo img { width:100%; height:100%; object-fit:cover; display:block; }
+.sky text { font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; fill:var(--cyan); }
+.star { animation:tw 4s ease-in-out infinite; } .star:nth-of-type(2n) { animation-delay:-1.5s; } .star:nth-of-type(3n) { animation-delay:-2.6s; }
+@keyframes tw { 0%,100% { opacity:.35 } 50% { opacity:1 } }
+
+.stats { display:grid; grid-template-columns:repeat(4,1fr); border-block:1px solid var(--line); margin-top:56px; }
+@media (max-width:760px) { .stats { grid-template-columns:repeat(2,1fr); } }
+.stat { padding:26px 22px; border-right:1px solid var(--line); } .stat:last-child { border-right:0; }
+@media (max-width:760px) { .stat:nth-child(2) { border-right:0; } .stat:nth-child(-n+2) { border-bottom:1px solid var(--line); } }
+.stat .n { font-family:var(--mono); font-size:2rem; color:var(--amber); }
+.stat p { color:var(--mute); font-size:.9rem; margin-top:4px; }
+
+section { padding:84px 0 12px; }
+.sh { display:flex; align-items:baseline; gap:18px; margin-bottom:34px; flex-wrap:wrap; }
+.sh .k { font-family:var(--mono); color:var(--cyan); font-size:.82rem; letter-spacing:.1em; }
+h2 { font-family:var(--serif); font-weight:400; font-size:clamp(1.7rem, 3.4vw, 2.5rem); line-height:1.15; }
+.sub { color:var(--mute); max-width:62ch; margin:-18px 0 34px; }
+.meta { font-family:var(--mono); font-size:.74rem; letter-spacing:.05em; color:var(--mute); }
+
+.feats { display:grid; gap:18px; }
+.feat { display:grid; grid-template-columns:230px 1fr; background:linear-gradient(180deg,var(--card),var(--bg2)); border:1px solid var(--line); transition:.25s; }
+.feat:hover, .feat:focus-visible { border-color:var(--amber); transform:translateY(-2px); }
+@media (max-width:700px) { .feat { grid-template-columns:1fr; } }
+.fig { padding:26px; border-right:1px solid var(--line); display:flex; flex-direction:column; justify-content:center; background:radial-gradient(120% 120% at 0% 0%, #ffb4541c, transparent 60%); }
+@media (max-width:700px) { .fig { border-right:0; border-bottom:1px solid var(--line); } }
+.fig .n { font-family:var(--mono); font-size:clamp(2.4rem,5vw,3.2rem); color:var(--amber); line-height:1; }
+.fig .c { font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); margin-top:10px; }
+.feat .body { padding:26px 28px; }
+.feat h3 { font-family:var(--serif); font-weight:600; font-size:1.45rem; line-height:1.25; margin:8px 0 10px; }
+.feat p { color:var(--mute); } .feat p.meta { color:var(--cyan); }
+.go { display:inline-block; margin-top:16px; font-family:var(--mono); font-size:.78rem; color:var(--amber); letter-spacing:.05em; text-transform:uppercase; }
+.go i, .arr { font-style:normal; transition:transform .2s; display:inline-block; }
+.feat:hover .go i, .row:hover .arr { transform:translateX(5px); }
+
+.rows { margin-top:22px; border-top:1px solid var(--line); }
+.row { display:grid; grid-template-columns:150px 1fr 30px; gap:18px; align-items:center; padding:18px 6px; border-bottom:1px solid var(--line); transition:.2s; }
+.row:hover, .row:focus-visible { background:#ffffff08; padding-left:14px; }
+@media (max-width:600px) { .row { grid-template-columns:96px 1fr 18px; gap:12px; } }
+.rf .n { font-family:var(--mono); font-size:1.5rem; color:var(--amber); display:block; line-height:1.1; }
+.rf .c { font-family:var(--mono); font-size:.66rem; letter-spacing:.05em; text-transform:uppercase; color:var(--mute); }
+.row h4 { font-family:var(--serif); font-weight:400; font-size:1.12rem; line-height:1.3; }
+.arr { color:var(--amber); }
+
+.cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+@media (max-width:900px) { .cards { grid-template-columns:repeat(2,1fr); } } @media (max-width:600px) { .cards { grid-template-columns:1fr; } }
+.card { display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); transition:.25s; overflow:hidden; }
+.card:hover, .card:focus-visible { border-color:var(--cyan); transform:translateY(-3px); }
+.thumb { aspect-ratio:16/9; background:linear-gradient(135deg,#16204a,#0d1329); overflow:hidden; }
+.thumb img { width:100%; height:100%; object-fit:cover; display:block; filter:saturate(.9); transition:transform .5s; }
+.card:hover img { transform:scale(1.04); }
+.cb { padding:18px 20px 22px; }
+.tag { font-family:var(--mono); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--cyan); }
+.card h3 { font-family:var(--serif); font-weight:600; font-size:1.08rem; line-height:1.3; margin:8px 0; }
+.card p:last-child { color:var(--mute); font-size:.9rem; }
+.more { margin-top:28px; }
+
+.clients { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+@media (max-width:900px) { .clients { grid-template-columns:repeat(2,1fr); } } @media (max-width:600px) { .clients { grid-template-columns:1fr; } }
+.client { border:1px solid var(--line); padding:22px; background:var(--card); transition:.25s; display:flex; flex-direction:column; gap:10px; }
+.client:hover, .client:focus-visible { border-color:var(--amber); }
+.cname { font-family:var(--mono); font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); }
+.client h3 { font-family:var(--serif); font-weight:400; font-size:1.05rem; line-height:1.35; }
+.client .meta { margin-top:auto; }
+.note { margin-top:26px; color:var(--mute); max-width:70ch; }
+
+.cvbar { display:flex; gap:14px; flex-wrap:wrap; }
+.cvpanel { margin-top:26px; }
+.cvpanel[hidden] { display:none; }
+.cvpages { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+@media (max-width:760px) { .cvpages { grid-template-columns:1fr; } }
+.cvpages img { width:100%; height:auto; display:block; border:1px solid var(--line); background:#fff; box-shadow:0 20px 60px #0008; }
+.cvpanel.open { animation:cvin .5s ease; }
+@keyframes cvin { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+.about { display:grid; grid-template-columns:1.1fr .9fr; gap:48px; }
+@media (max-width:860px) { .about { grid-template-columns:1fr; } }
+.about p { color:var(--mute); margin-bottom:14px; max-width:60ch; } .about p strong { color:var(--ink); font-weight:500; }
+.contact { border:1px solid var(--line); padding:28px; background:var(--card); align-self:start; }
+.contact h3 { font-family:var(--serif); font-weight:400; font-size:1.4rem; margin-bottom:12px; }
+.contact a.mail { font-family:var(--mono); color:var(--amber); border-bottom:1px solid var(--amber); word-break:break-all; }
+footer { margin-top:90px; border-top:1px solid var(--line); padding:26px 0 40px; color:var(--mute); font-family:var(--mono); font-size:.76rem; }
+
+.reveal { opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease, border-color .25s, background .2s, padding .2s; }
+.reveal.in { opacity:1; transform:none; }
+.feat.reveal.in:hover, .card.reveal.in:hover { transform:translateY(-3px); }
+a:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
+@media (prefers-reduced-motion:reduce) { .reveal { opacity:1; transform:none; transition:none; } .star { animation:none; } html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">Gabriel Arce</a>
+  <nav aria-label="Principal"><a href="#publimetro">Publimetro</a><a href="#entreprenerd">Entreprenerd</a><a href="#pr">Comunicación</a><a href="#tunicho">TuNicho</a><a href="#cv">CV</a><a href="#contacto">Contacto</a></nav>
+</div></header>
+
+<main id="main">
+<div class="hero" id="top"><div class="wrap">
+  <div class="grid">
+    <div>
+      <p class="eyebrow">Portafolio periodístico</p>
+      <h1>Periodista. Escribo sobre <em>innovación</em>, tecnología y ciencia.</h1>
+      <p class="lead">Más de 9 años en medios y comunicaciones. Fui periodista de planta en Publimetro, donde fundé la sección de Ciencias, y hoy edito entrevistas e historias en Entreprenerd.</p>
+      <div class="cta"><a class="btn" href="#publimetro">Ver mis notas</a><a class="btn ghost" href="#cv" data-open-cv>Ver mi CV</a><a class="btn ghost" href="#contacto">Contacto</a></div>
+    </div>
+    <div class="sky" aria-hidden="true">
+      <svg viewBox="0 0 440 440" fill="none">
+        <circle cx="220" cy="220" r="170" stroke="#222b47" stroke-dasharray="2 6"/>
+        <circle cx="220" cy="220" r="120" stroke="#222b47"/>
+        <g stroke="#74e3f5" stroke-opacity=".5" stroke-width="1">
+          <line x1="220" y1="50" x2="80" y2="330"/><line x1="80" y1="330" x2="372" y2="296"/><line x1="372" y1="296" x2="220" y2="50"/>
+        </g>
+        <g fill="#ffb454"><circle class="star" cx="220" cy="50" r="4"/><circle class="star" cx="80" cy="330" r="4"/><circle class="star" cx="372" cy="296" r="4"/></g>
+        <g fill="#fff"><circle class="star" cx="60" cy="110" r="1.6"/><circle class="star" cx="388" cy="120" r="1.6"/><circle class="star" cx="330" cy="400" r="1.4"/><circle class="star" cx="150" cy="410" r="1.4"/><circle class="star" cx="30" cy="240" r="1.2"/><circle class="star" cx="420" cy="220" r="1.2"/></g>
+        <text x="236" y="46">Innovación</text>
+        <text x="20" y="356">Divulgación científica</text>
+        <text x="300" y="322">Tecnología</text>
+      </svg>
+      <div class="photo"><img src="assets/gabriel.jpg" alt="Retrato de Gabriel Arce"></div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">9+</div><p>años en periodismo y comunicaciones</p></div>
+    <div class="stat"><div class="n">80%</div><p>de las ediciones a mi cargo en Publimetro abrieron Portada con mi nota</p></div>
+    <div class="stat"><div class="n">84</div><p>notas publicadas en Entreprenerd</p></div>
+    <div class="stat"><div class="n">40+</div><p>clientes atendidos en estrategia de prensa</p></div>
+  </div>
+</div></div>
+
+<section id="publimetro"><div class="wrap">
+  <div class="sh"><span class="k">01</span><h2>Publimetro: ciencia, medio ambiente y ciudad</h2></div>
+  <p class="sub">Notas publicadas entre 2018 y 2020 como periodista de planta. En el diario fundé la sección de Ciencias para llevar la divulgación al público masivo.</p>
+  <div class="feats">
+    <a class="feat reveal" href="notas/publimetro-2019-07-03-eclipse.pdf" target="_blank" rel="noopener">
+      <div class="fig"><span class="n">2:30</span><span class="c">minutos de eclipse total</span></div>
+      <div class="body">
+        <p class="meta">Publimetro · Tema del Día · 3 jul 2019</p>
+        <h3>Viaje directo al eclipse</h3>
+        <p>Un vuelo comercial llevó a astrónomos y pasajeros hasta la franja de oscuridad total del eclipse. Crónica de lo que se vio y se sintió a bordo, con la voz de la astrónoma María Teresa Ruiz.</p>
+        <span class="go">Leer la nota (PDF) <i aria-hidden="true">→</i></span>
+      </div>
+    </a>
+    <a class="feat reveal" href="notas/publimetro-2019-09-02-cienaga-del-name.pdf" target="_blank" rel="noopener">
+      <div class="fig"><span class="n">50%</span><span class="c">menos espejo de agua</span></div>
+      <div class="body">
+        <p class="meta">Publimetro · Tema del Día · 2 sep 2019</p>
+        <h3>Ciénaga del Name: la solitaria agonía del humedal de la zona central</h3>
+        <p>El cambio climático y la sobreexplotación tienen a un humedal clave del Maule con una década de vida, según los expertos. Con él se juega una gran cantidad de biodiversidad.</p>
+        <span class="go">Leer la nota (PDF) <i aria-hidden="true">→</i></span>
+      </div>
+    </a>
+    <a class="feat reveal" href="notas/publimetro-2019-06-13-observatorio-foster.pdf" target="_blank" rel="noopener">
+      <div class="fig"><span class="n">1903</span><span class="c">año de su construcción</span></div>
+      <div class="body">
+        <p class="meta">Publimetro · Crónica · 13 jun 2019</p>
+        <h3>El primer observatorio de Chile resiste el olvido</h3>
+        <p>El Observatorio Foster llegó al cerro San Cristóbal con una expedición científica californiana. La UC busca convertirlo en museo permanente.</p>
+        <span class="go">Leer la nota (PDF) <i aria-hidden="true">→</i></span>
+      </div>
+    </a>
+  </div>
+  <div class="rows">
+      <a class="row reveal" href="notas/publimetro-2019-10-17-alma-agujeros-negros.pdf" target="_blank" rel="noopener">
+        <div class="rf"><span class="n">47</span><span class="c">M de años luz</span></div>
+        <div class="rt"><h4>El inesperado hallazgo de Alma sobre los agujeros negros</h4><p class="meta">Publimetro · 17 oct 2019</p></div>
+        <i class="arr" aria-hidden="true">→</i>
+      </a>
+      <a class="row reveal" href="notas/publimetro-2018-12-21-descubrimiento-campusano.pdf" target="_blank" rel="noopener">
+        <div class="rf"><span class="n">12</span><span class="c">años de trabajo</span></div>
+        <div class="rt"><h4>Histórico descubrimiento de científico chileno</h4><p class="meta">Publimetro · 21 dic 2018</p></div>
+        <i class="arr" aria-hidden="true">→</i>
+      </a>
+      <a class="row reveal" href="notas/publimetro-2019-10-15-gato-andino.pdf" target="_blank" rel="noopener">
+        <div class="rf"><span class="n">45</span><span class="c">km más al sur</span></div>
+        <div class="rt"><h4>El gato andino aparece otra vez</h4><p class="meta">Publimetro · 15 oct 2019</p></div>
+        <i class="arr" aria-hidden="true">→</i>
+      </a>
+      <a class="row reveal" href="notas/publimetro-2019-09-13-lucumo.pdf" target="_blank" rel="noopener">
+        <div class="rf"><span class="n">83</span><span class="c">km² de hábitat</span></div>
+        <div class="rt"><h4>Lúcumo y lucumillo: los arbustos nativos que están en peligro</h4><p class="meta">Publimetro · 13 sep 2019</p></div>
+        <i class="arr" aria-hidden="true">→</i>
+      </a>
+      <a class="row reveal" href="notas/publimetro-2019-02-25-area-verde.pdf" target="_blank" rel="noopener">
+        <div class="rf"><span class="n">5,7%</span><span class="c">con área verde</span></div>
+        <div class="rt"><h4>Santiago bajo el cemento: sólo 5,7% de capitalinos dispone de área verde</h4><p class="meta">Publimetro · 25 feb 2019</p></div>
+        <i class="arr" aria-hidden="true">→</i>
+      </a>
+      <a class="row reveal" href="notas/publimetro-2019-01-21-olas-de-calor.pdf" target="_blank" rel="noopener">
+        <div class="rf"><span class="n">2,58×</span><span class="c">más olas de calor</span></div>
+        <div class="rt"><h4>Santiago rostizado: olas de calor aumentaron más del doble en las últimas cuatro décadas</h4><p class="meta">Publimetro · 21 ene 2019</p></div>
+        <i class="arr" aria-hidden="true">→</i>
+      </a>
+      <a class="row reveal" href="notas/publimetro-2020-04-23-covid-contagio.pdf" target="_blank" rel="noopener">
+        <div class="rf"><span class="n">1 m</span><span class="c">de distancia</span></div>
+        <div class="rt"><h4>En la ropa, el aire o las compras: ¿dónde se puede atacar al enemigo invisible?</h4><p class="meta">Publimetro · 23 abr 2020</p></div>
+        <i class="arr" aria-hidden="true">→</i>
+      </a>
+      <a class="row reveal" href="notas/publimetro-2019-03-26-suicidio-publico.pdf" target="_blank" rel="noopener">
+        <div class="rf"><span class="c">salud mental</span></div>
+        <div class="rt"><h4>Los factores que explican el “suicidio público”</h4><p class="meta">Publimetro · 26 mar 2019</p></div>
+        <i class="arr" aria-hidden="true">→</i>
+      </a>
+  </div>
+</div></section>
+
+<section id="entreprenerd"><div class="wrap">
+  <div class="sh"><span class="k">02</span><h2>Entreprenerd: ciencia aplicada, startups y tecnología</h2></div>
+  <p class="sub">Entrevistas, reportajes e historias sobre el ecosistema de innovación chileno. Una selección entre más de 80 notas.</p>
+  <div class="cards">
+    <a class="card reveal" href="https://www.entnerd.com/alzheimer-la-prometedora-investigacion-de-chilenos-para-dar-con-un-metodo-de-deteccion-no-invasivo-gracias-a-la-retina/" target="_blank" rel="noopener">
+      <div class="thumb"><img src="https://img.entnerd.com/upload/2022/06/17161D564C43426D15147B55524944701F161F4F51434E70155A1B54564B-1024x576.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div>
+      <div class="cb">
+        <p class="tag">Ciencia</p>
+        <h3>Alzheimer: la prometedora investigación de chilenos para dar con un método de detección no invasivo gracias a la retina</h3>
+        <p>Mediante el estudio de la complejidad de la señal eléctrica cerebral, los investigadores detectan marcadores tempranos.</p>
+      </div>
+    </a>
+    <a class="card reveal" href="https://www.entnerd.com/entrevista-adios-al-pap-chilena-desarrolla-tecnologia-para-detectar-el-vph-de-forma-menos-invasiva/" target="_blank" rel="noopener">
+      <div class="thumb"><img src="https://img.entnerd.com/upload/2026/06/17161D524C43426D15130F55534944711F131B18504B46761D-1024x576.jpeg" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div>
+      <div class="cb">
+        <p class="tag">Entrevista</p>
+        <h3>Entrevista| ¿Adiós al PAP? Chilena desarrolla tecnología para detectar el VPH de forma menos invasiva</h3>
+        <p>Entrevista sobre una tecnología chilena para detectar el virus de forma menos invasiva.</p>
+      </div>
+    </a>
+    <a class="card reveal" href="https://www.entnerd.com/centro-investigacion-usach-desierto-crear-tecnologia-de-litio-y-tierras-raras/" target="_blank" rel="noopener">
+      <div class="thumb"><img src="https://img.entnerd.com/upload/2021/04/17161D554C43406D171E7B55504947701F161F4F51434E70155A1E52584B-1024x576.jpeg" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div>
+      <div class="cb">
+        <p class="tag">Ciencia</p>
+        <h3>Crear tecnología de litio y tierras raras: Usach levanta centro de investigación en pleno desierto</h3>
+        <p>En el Salar de Llamara, la Usach planea un centro para crear productos de valor agregado a partir del litio y las tierras raras.</p>
+      </div>
+    </a>
+    <a class="card reveal" href="https://www.entnerd.com/yaku-startup-aguas-grises-reactor-de-microorganismos/" target="_blank" rel="noopener">
+      <div class="thumb"><img src="https://img.entnerd.com/upload/2023/07/17161D574C43436D141E7B55524946781F151A4F51434E70155A1B515547-1024x576.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div>
+      <div class="cb">
+        <p class="tag">Biotecnología</p>
+        <h3>Yaku, la startup fundada por científicas que busca rescatar las aguas grises mediante un reactor de microorganismos</h3>
+        <p>Un reactor de microorganismos para recuperar aguas grises, creado por un equipo de científicas.</p>
+      </div>
+    </a>
+    <a class="card reveal" href="https://www.entnerd.com/inkmunotattoo-la-biotech-chilena-que-desarrolla-un-topico-para-borrar-los-tatuajes-sin-necesidad-de-procedimientos-medicos/" target="_blank" rel="noopener">
+      <div class="thumb"><img src="https://img.entnerd.com/upload/2023/12/17161D574C42466D17167B55534945791F151E4F51434E70155A1A575642-1024x576.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div>
+      <div class="cb">
+        <p class="tag">Biotecnología</p>
+        <h3>Inkmunotattoo: la biotech chilena que desarrolla un tópico para borrar los tatuajes sin necesidad de procedimientos médicos</h3>
+        <p>Una biotecnológica nacional trabaja en un tratamiento tópico para eliminar tatuajes.</p>
+      </div>
+    </a>
+    <a class="card reveal" href="https://www.entnerd.com/helment-la-startup-que-busca-acercar-los-datos-cerebrales-a-las-personas-para-estimular-el-aprendizaje/" target="_blank" rel="noopener">
+      <div class="thumb"><img src="https://img.entnerd.com/upload/2023/09/17161D574C434D6D14177B55534946701F12174F51434E70155A1B5D5345-1024x576.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div>
+      <div class="cb">
+        <p class="tag">Neurotecnología</p>
+        <h3>Helment, la startup que busca acercar los datos cerebrales a las personas para estimular el aprendizaje</h3>
+        <p>Neurotecnología aplicada a la educación, desde Chile.</p>
+      </div>
+    </a>
+    <a class="card reveal" href="https://www.entnerd.com/baldosa-generadora-de-energia-a-partir-de-pisadas-busca-exportar-invento-al-mundo/" target="_blank" rel="noopener">
+      <div class="thumb"><img src="https://img.entnerd.com/upload/2021/02/17161D554C43466D14137B55524940731F15184F51434E70155A1E515243-1024x576.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div>
+      <div class="cb">
+        <p class="tag">Energía</p>
+        <h3>Baldosas generadoras de energía a partir de pisadas: Startup diseña prototipo para autopistas y busca exportar invento al mundo</h3>
+        <p>Los emprendedores de Urban Spark buscan exportar su invento, con interés de tres países.</p>
+      </div>
+    </a>
+    <a class="card reveal" href="https://www.entnerd.com/compliance-automatizado-estos-son-los-fraudes-y-delitos-que-la-ia-ya-es-capaz-de-detectar-en-empresas/" target="_blank" rel="noopener">
+      <div class="thumb"><img src="https://img.entnerd.com/upload/2026/08/17161D524C434C6D17120F54584945781F131D18504B427713-1024x576.jpeg" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div>
+      <div class="cb">
+        <p class="tag">Inteligencia artificial</p>
+        <h3>Conflictos de interés, facturas falsas y proveedores sancionados: lo que la IA ya puede detectar dentro de las empresas</h3>
+        <p>La inteligencia artificial aplicada al compliance revela irregularidades que antes podían pasar meses sin ser detectadas.</p>
+      </div>
+    </a>
+    <a class="card reveal" href="https://www.entnerd.com/startup-bruna-expande-su-impacto-en-latinoamerica-junto-a-sonda-con-soluciones-de-inteligencia-artificial-para-diversas-industrias/" target="_blank" rel="noopener">
+      <div class="thumb"><img src="https://img.entnerd.com/upload/2026/10/17161D524C42446D17150F55574945701F161718504B4D741D-1024x576.jpeg" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div>
+      <div class="cb">
+        <p class="tag">Inteligencia artificial</p>
+        <h3>Startup Bruna expande su impacto en Latinoamérica junto a SONDA con soluciones de inteligencia artificial para diversas industrias</h3>
+        <p>La alianza llevará su analítica avanzada a empresas de Chile, Brasil, Perú, Colombia y Ecuador.</p>
+      </div>
+    </a>
+  </div>
+  <p class="more"><a class="btn" href="https://www.entnerd.com/autor/gabriel/" target="_blank" rel="noopener">Ver todas las notas en Entreprenerd</a></p>
+</div></section>
+
+<section id="pr"><div class="wrap">
+  <div class="sh"><span class="k">03</span><h2>Comunicación y relaciones públicas</h2></div>
+  <p class="sub">Desde 2020 soy socio y director de cuentas en WowFactorPR, agencia que posiciona a startups y empresas tech en la prensa. Algunas noticias recientes de clientes.</p>
+  <div class="clients">
+    <a class="client reveal" href="https://www.descubre.vc/noticia/rocketbot-cierra-2025-con-crecimiento-del-50-y-expansi-n-en-brasil-y-asia-2026-01-28" target="_blank" rel="noopener">
+      <p class="cname">Rocketbot</p>
+      <h3>Rocketbot cierra 2025 con crecimiento del 50% y expansión en Brasil y Asia</h3>
+      <p class="meta">Descubre.vc · 28 ene 2026</p>
+    </a>
+    <a class="client reveal" href="https://g5noticias.cl/2025/12/22/adios-a-la-espera-bancaria-fintech-lanza-pagos-inmediatos-a-ee-uu-y-enlace-de-cobros-regional-en-moneda-local/" target="_blank" rel="noopener">
+      <p class="cname">Vita Wallet</p>
+      <h3>Adiós a la espera bancaria: fintech lanza pagos inmediatos a EE.UU. y enlace de cobros regional en moneda local</h3>
+      <p class="meta">G5 Noticias · 22 dic 2025</p>
+    </a>
+    <a class="client reveal" href="https://g5noticias.cl/2026/08/31/radiografia-de-los-conserjes-en-la-rm-deliveries-seguridad-y-sueldos-redefinen-su-trabajo-en-edificios-y-condominios/" target="_blank" rel="noopener">
+      <p class="cname">Comunidad Feliz</p>
+      <h3>Radiografía de los conserjes en la RM: deliveries, seguridad y sueldos redefinen su trabajo en edificios y condominios</h3>
+      <p class="meta">G5 Noticias · 31 ago 2026</p>
+    </a>
+    <a class="client reveal" href="https://entnerd.com/en/chilean-startup-simpliroute-arrives-in-brazil-to-complete-its-presence-in-latin-america/" target="_blank" rel="noopener">
+      <p class="cname">SimpliRoute</p>
+      <h3>Chilean startup SimpliRoute arrives in Brazil to complete its presence in Latin America</h3>
+      <p class="meta">Entreprenerd</p>
+    </a>
+    <a class="client reveal" href="https://www.revistaeconomia.com/betterfly-lanza-betterfly-universe-plataforma-con-nuevas-funcionalidades-y-estrena-su-nueva-identidad-de-marca/" target="_blank" rel="noopener">
+      <p class="cname">Betterfly</p>
+      <h3>Betterfly lanza Betterfly Universe, plataforma con nuevas funcionalidades y estrena su nueva identidad de marca</h3>
+      <p class="meta">Revista Economía</p>
+    </a>
+    <a class="client reveal" href="https://chocale.cl/temas/clever/" target="_blank" rel="noopener">
+      <p class="cname">Clever by BICE</p>
+      <h3>Fintech Clever lanza APV digital para entrar al mercado del ahorro en la jubilación</h3>
+      <p class="meta">Chócale · 31 dic 2022</p>
+    </a>
+  </div>
+  <p class="note">También diseño y dicto media trainings para voceros y gerentes, y produje el Primer Encuentro Presidencial con Startups de las elecciones 2022.</p>
+</div></section>
+
+<section id="tunicho"><div class="wrap">
+  <div class="sh"><span class="k">04</span><h2>TuNicho.cl: periodismo de tecnología, ciencia e innovación</h2></div>
+  <p class="sub">Soy el fundador de TuNicho.cl y dirijo su equipo editorial. Es un medio chileno de periodismo especializado en tecnología, ciencia, startups y el futuro de la humanidad, con noticias y reportajes sobre emprendimiento e innovación en Chile, columnas de opinión, un podcast (TuNicho.cl Audio) y un newsletter semanal de análisis gratuito.</p>
+  <div class="shots">
+    <figure class="shot"><div class="frame"><img src="assets/tunicho-home.jpg" alt="Portada actual de TuNicho.cl" loading="lazy" onerror="this.closest('.frame').classList.add('miss')"><span class="ph">tunicho.cl</span></div><figcaption>Portada de TuNicho.cl</figcaption></figure>
+    <figure class="shot"><div class="frame"><img src="assets/tunicho-equipo.jpg" alt="Página de equipo de TuNicho.cl, con Gabriel Arce como editor jefe" loading="lazy" onerror="this.closest('.frame').classList.add('miss')"><span class="ph">tunicho.cl/equipo</span></div><figcaption>Página del equipo</figcaption></figure>
+  </div>
+  <p class="more"><a class="btn" href="https://www.tunicho.cl" target="_blank" rel="noopener">Visitar TuNicho.cl</a></p>
+</div></section>
+
+<section id="cv"><div class="wrap">
+  <div class="sh"><span class="k">05</span><h2>Currículum</h2></div>
+  <div class="cvbar">
+    <button class="btn" id="cvbtn" type="button" aria-expanded="false" aria-controls="cvpanel">Ver mi CV</button>
+    <a class="btn ghost" href="assets/CV_Gabriel_Arce.pdf" download>Descargar PDF</a>
+  </div>
+  <div class="cvpanel" id="cvpanel" role="region" aria-label="Currículum de Gabriel Arce" hidden>
+    <div class="cvpages">
+      <img src="assets/cv-1.jpg" alt="Currículum de Gabriel Arce, página 1: resumen y experiencia laboral en Entreprenerd, WowFactorPR, TuNicho y Publimetro" loading="lazy">
+      <img src="assets/cv-2.jpg" alt="Currículum de Gabriel Arce, página 2: experiencia en La Hora y Usach, educación, conocimientos e idiomas" loading="lazy">
+    </div>
+  </div>
+</div></section>
+
+<section id="contacto"><div class="wrap">
+  <div class="sh"><span class="k">06</span><h2>Sobre mí</h2></div>
+  <div class="about">
+    <div>
+      <p>Soy <strong>periodista y licenciado en Comunicación Social</strong> de la Universidad de Santiago de Chile. Pasé por el Centro de Estudios de la Actualidad de la Usach, el Diario La Hora y Publimetro antes de llegar a Entreprenerd.</p>
+      <p>Me interesa explicar bien lo que es difícil de entender: un hallazgo astronómico, un humedal en riesgo, una tecnología que recién nace. También creé y desarrollé <strong>TuNicho.cl</strong>, un medio de noticias tecnológicas hecho con Astro y Sanity Studio.</p>
+    </div>
+    <div class="contact">
+      <h3>Conversemos</h3>
+      <p style="color:var(--mute);margin-bottom:16px">Santiago de Chile</p>
+      <a class="mail" href="mailto:gabriel.arceg@gmail.com">gabriel.arceg@gmail.com</a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Gabriel Arce · Las notas pertenecen a sus medios de origen.</div></footer>
+
+<script>
+(function() {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function(e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function(es) { es.forEach(function(x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { rootMargin:'0px 0px -6% 0px' });
+  els.forEach(function(e) { io.observe(e); });
+})();
+(function() {
+  var btn = document.getElementById('cvbtn'), panel = document.getElementById('cvpanel');
+  function setOpen(o) {
+    panel.hidden = !o; panel.classList.toggle('open', o);
+    btn.setAttribute('aria-expanded', String(o)); btn.textContent = o ? 'Ocultar CV' : 'Ver mi CV';
+  }
+  btn.addEventListener('click', function() { setOpen(panel.hidden); });
+  document.querySelectorAll('[data-open-cv]').forEach(function(a) { a.addEventListener('click', function() { setOpen(true); }); });
+  if (location.hash === '#cv') setOpen(true);
+})();
+</script>
+</body>
+</html>
